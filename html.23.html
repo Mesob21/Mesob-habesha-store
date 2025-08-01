@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mesob Habesha Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fffaf5;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #c70000, #ff8800);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 20px;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #c70000;
+      margin-bottom: 20px;
+    }
+
+    input, textarea, select, button {
+      padding: 12px;
+      margin: 10px 0;
+      width: 100%;
+      max-width: 400px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #006400;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #004d00;
+    }
+
+    .gallery, .video-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .gallery img, video {
+      max-width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .status-box {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    .pay-section select {
+      max-width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Mesob Habesha Store</h1>
+    <p>Warm Ethiopian fashion, handmade with love. You’re in the right place!</p>
+  </header>
+
+  <!-- Upload Section -->
+  <section>
+    <h2>📸 Upload Your Media</h2>
+    <label>Upload Photo:</label>
+    <input type="file" accept="image/*" onchange="previewImage(event)">
+    <div class="gallery" id="photoPreview"></div>
+
+    <label>Upload Video:</label>
+    <input type="file" accept="video/*" onchange="previewVideo(event)">
+    <div class="video-preview" id="videoPreview"></div>
+  </section>
+
+  <!-- Status Section -->
+  <section>
+    <h2>📝 Post a Status</h2>
+    <textarea id="statusInput" placeholder="Write your status here..."></textarea>
+    <button onclick="postStatus()">Post</button>
+    <div class="status-box" id="statusDisplay"></div>
+  </section>
+
+  <!-- Subscribe Section -->
+  <section>
+    <h2>📬 Subscribe for Updates</h2>
+    <p>Join our mailing list for new items, offers & news</p>
+    <input type="email" placeholder="Enter your email" required>
+    <button onclick="subscribe()">Subscribe</button>
+    <p id="subscribeMessage" style="color: green;"></p>
+  </section>
+
+  <!-- Payment Choice Section -->
+  <section class="pay-section">
+    <h2>💳 Choose & Pay</h2>
+    <p>Select a product to pay (demo only)</p>
+    <select>
+      <option>Select Product</option>
+      <option>Traditional White Kemis - $40</option>
+      <option>Modern Habesha - $60</option>
+      <option>Wedding Set - $120</option>
+    </select>
+    <button onclick="alert('Payment gateway coming soon!')">Pay Now</button>
+  </section>
+
+  <!-- Contact Section -->
+  <footer>
+    <h2>📞 Contact Us</h2>
+    <p>Email: fkadufkadu796@gmail.com</p>
+    <p>Phone: +251 912 345 678</p>
+    <p>Telegram: <a href="https://t.me/live1234f" style="color: #90cdf4;">@live1234f</a></p>
+    <p>Instagram: <a href="https://instagram.com/fikadesilasie.G" style="color: #ff7eb9;">@fikadesilasie.G</a></p>
+    <p>&copy; 2025 Mesob Habesha Store – All rights reserved</p>
+  </footer>
+
+  <script>
+    function previewImage(event) {
+      const output = document.getElementById('photoPreview');
+      output.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(event.target.files[0]);
+      output.appendChild(img);
+    }
+
+    function previewVideo(event) {
+      const output = document.getElementById('videoPreview');
+      output.innerHTML = '';
+      const video = document.createElement('video');
+      video.controls = true;
+      video.src = URL.createObjectURL(event.target.files[0]);
+      output.appendChild(video);
+    }
+
+    function postStatus() {
+      const text = document.getElementById('statusInput').value;
+      const display = document.getElementById('statusDisplay');
+      display.innerHTML = `<p><strong>Status:</strong> ${text}</p>`;
+    }
+
+    function subscribe() {
+      document.getElementById('subscribeMessage').textContent = 'Thank you for subscribing!';
+    }
+  </script>
+
+</body>
+</html>
